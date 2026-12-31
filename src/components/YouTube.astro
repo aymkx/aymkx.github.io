@@ -29,10 +29,10 @@ const start = searchParams.get("t") ?? searchParams.get("start");
 
 <style>
   iframe {
-    max-height: 350px;
-    width: 80%;
+    display: block;
+    width: max(80%, min(100%, 32rem));
     aspect-ratio: 16 / 9;
+    margin-inline: auto;
     border: 0;
-    margin: 0 2.5rem;
   }
 </style>
