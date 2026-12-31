@@ -1,0 +1,20 @@
+---
+import PostList from "@/components/PostList.astro";
+import Base from "@/layouts/Base.astro";
+import { getPosts, postUrl } from "@/lib/blog";
+
+export const getStaticPaths = async () =>
+  [...Map.groupBy(await getPosts(), (post) => post.date)].map(([date, posts]) => ({
+    params: { date },
+    props: { posts },
+  }));
+
+const { date } = Astro.params;
+const { posts } = Astro.props;
+if (posts.length === 1) return Astro.redirect(postUrl(posts[0]!), 307);
+---
+
+<Base title={date}>
+  <h1>{date}</h1>
+  <PostList posts={posts} />
+</Base>

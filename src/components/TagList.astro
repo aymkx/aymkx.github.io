@@ -1,0 +1,28 @@
+---
+import { tagUrl } from "@/lib/blog";
+
+interface Props {
+  tags: string[];
+}
+---
+
+<ul>
+  {
+    Astro.props.tags.map((tag) => (
+      <li>
+        <a href={tagUrl(tag)}>#{tag}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

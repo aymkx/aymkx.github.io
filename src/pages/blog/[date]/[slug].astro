@@ -1,0 +1,54 @@
+---
+import { render } from "astro:content";
+import TagList from "@/components/TagList.astro";
+import Base from "@/layouts/Base.astro";
+import { getPosts, isoDate } from "@/lib/blog";
+
+export const getStaticPaths = async () =>
+  (await getPosts()).map((post) => ({
+    params: { date: post.date, slug: post.slug },
+    props: { post },
+  }));
+
+const { post } = Astro.props;
+const { title, description, updatedDate, tags } = post.data;
+const updated = updatedDate ? isoDate(updatedDate) : post.date;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <dl>
+        <dt>Published</dt>
+        <dd><time datetime={post.date}>{post.date}</time></dd>
+        <dt>Updated</dt>
+        <dd><time datetime={updated}>{updated}</time></dd>
+        {
+          tags.length > 0 && (
+            <>
+              <dt>Tags</dt>
+              <dd>
+                <TagList tags={tags} />
+              </dd>
+            </>
+          )
+        }
+      </dl>
+    </header>
+    <Content />
+  </article>
+</Base>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 1em;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

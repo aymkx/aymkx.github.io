@@ -1,0 +1,30 @@
+---
+import { postUrl, type Post } from "@/lib/blog";
+
+interface Props {
+  posts: Post[];
+}
+---
+
+<ul>
+  {
+    Astro.props.posts.map((post) => (
+      <li>
+        <time datetime={post.date}>{post.date}</time>
+        <a href={postUrl(post)}>{post.data.title}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  time {
+    margin-right: 1em;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

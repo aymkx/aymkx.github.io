@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  font-family: sans-serif;
+  line-height: 1.7;
+}
+
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family: monospace;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
