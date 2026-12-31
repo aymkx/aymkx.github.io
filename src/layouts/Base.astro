@@ -1,4 +1,5 @@
 ---
+import { pageTitle, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import "@/styles/global.css";
 
 interface Props {
@@ -6,8 +7,7 @@ interface Props {
   description?: string;
 }
 
-const siteTitle = "vivam,";
-const { title, description = "Non omnis moriar." } = Astro.props;
+const { title, description = SITE_DESCRIPTION } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,12 +18,12 @@ const { title, description = "Non omnis moriar." } = Astro.props;
     <meta name="description" content={description} />
     <link rel="icon" href="data:;base64,=" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <title>{title ? `${title} | ${siteTitle}` : siteTitle}</title>
+    <title>{pageTitle(title)}</title>
   </head>
   <body>
     <header>
       <nav>
-        <a href="/">{siteTitle}</a>
+        <a href="/">{SITE_TITLE}</a>
       </nav>
     </header>
     <main>
@@ -31,7 +31,7 @@ const { title, description = "Non omnis moriar." } = Astro.props;
     </main>
     <footer>
       <small>
-        &copy; {`${new Date().getFullYear()} ${siteTitle}`}
+        &copy; {`${new Date().getFullYear()} ${SITE_TITLE}`}
       </small>
     </footer>
   </body>

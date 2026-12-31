@@ -1,0 +1,101 @@
+---
+import Bluesky from "@/assets/icons/bluesky.svg";
+import Mastodon from "@/assets/icons/mastodon.svg";
+import Share from "@/assets/icons/share.svg";
+import X from "@/assets/icons/x.svg";
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const text = `${title} ${url}`;
+---
+
+<ul aria-label="Share">
+  {[
+    {
+      label: "X",
+      Icon: X,
+      href: `https://x.com/intent/post?${new URLSearchParams({ text: title, url })}`,
+    },
+    {
+      label: "Bluesky",
+      Icon: Bluesky,
+      href: `https://bsky.app/intent/compose?${new URLSearchParams({ text })}`,
+    },
+    {
+      label: "Mastodon",
+      Icon: Mastodon,
+      href: `https://s2f.kytta.dev/?${new URLSearchParams({ text })}`,
+    },
+  ].map(({ label, Icon, href }) => (
+    <li>
+      <a
+        href={href}
+        aria-label={`Share on ${label}`}
+        title={`Share on ${label}`}
+        target="_blank"
+        rel="noopener"
+      >
+        <Icon aria-hidden="true" fill="currentColor" />
+      </a>
+    </li>
+  ))}
+  <li hidden>
+    <button
+      type="button"
+      aria-label="Share"
+      title="Share"
+      data-share-title={title}
+      data-share-url={url}
+    >
+      <Share aria-hidden="true" />
+    </button>
+  </li>
+</ul>
+
+<script>
+  if ("share" in navigator)
+    for (const button of document.querySelectorAll<HTMLButtonElement>(
+      "button[data-share-url]",
+    )) {
+      button.parentElement!.hidden = false;
+      button.addEventListener("click", () =>
+        navigator
+          .share({
+            title: button.dataset.shareTitle,
+            url: button.dataset.shareUrl,
+          })
+          .catch(() => {}),
+      );
+    }
+</script>
+
+<style>
+  ul {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a,
+  button {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+</style>

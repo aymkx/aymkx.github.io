@@ -1,8 +1,12 @@
 ---
 import { render } from "astro:content";
+import ShareButtons from "@/components/ShareButtons.astro";
 import TagList from "@/components/TagList.astro";
+import Tweet from "@/components/Tweet.astro";
+import YouTube from "@/components/YouTube.astro";
 import Base from "@/layouts/Base.astro";
-import { getPosts, isoDate } from "@/lib/blog";
+import { getPosts, isoDate, postUrl } from "@/lib/blog";
+import { pageTitle } from "@/lib/site";
 
 export const getStaticPaths = async () =>
   (await getPosts()).map((post) => ({
@@ -20,35 +24,48 @@ const { Content } = await render(post);
   <article>
     <header>
       <h1>{title}</h1>
-      <dl>
-        <dt class="visually-hidden">Published</dt>
-        <dd>
-          <time datetime={post.date}>{post.date}</time>
-        </dd>
-        {updated && (
-          <>
-            <dt>Updated</dt>
-            <dd>
-              <time datetime={updated}>{updated}</time>
-            </dd>
-          </>
-        )}
-        {tags.length > 0 && (
-          <>
-            <dt class="visually-hidden">Tags</dt>
-            <dd class="tags">
-              <TagList tags={tags} />
-            </dd>
-          </>
-        )}
-      </dl>
+      <div class="meta">
+        <dl>
+          <dt class="visually-hidden">Published</dt>
+          <dd>
+            <time datetime={post.date}>{post.date}</time>
+          </dd>
+          {updated && (
+            <>
+              <dt>Updated</dt>
+              <dd>
+                <time datetime={updated}>{updated}</time>
+              </dd>
+            </>
+          )}
+          {tags.length > 0 && (
+            <>
+              <dt class="visually-hidden">Tags</dt>
+              <dd class="tags">
+                <TagList tags={tags} />
+              </dd>
+            </>
+          )}
+        </dl>
+        <ShareButtons
+          url={new URL(postUrl(post), Astro.site).href}
+          title={pageTitle(title)}
+        />
+      </div>
     </header>
-    <Content />
+    <Content components={{ Tweet, YouTube }} />
   </article>
 </Base>
 
 <style>
+  .meta {
+    display: flex;
+    align-items: flex-start;
+    gap: 1em;
+  }
+
   dl {
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.5em;

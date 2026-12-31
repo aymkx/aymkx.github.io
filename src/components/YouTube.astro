@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"iframe"> {
+  url: string;
+}
+
+const { url, ...attrs } = Astro.props;
+const { hostname, pathname, searchParams } = new URL(url);
+const id =
+  hostname === "youtu.be"
+    ? pathname.slice(1)
+    : (searchParams.get("v") ?? pathname.split("/").at(-1));
+const start = searchParams.get("t") ?? searchParams.get("start");
+---
+
+<iframe
+  {...{
+    src: `https://www.youtube-nocookie.com/embed/${id}${start ? `?start=${parseInt(start)}` : ""}`,
+    title: "YouTube video player",
+    allow:
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+    referrerpolicy: "strict-origin-when-cross-origin",
+    allowfullscreen: true,
+    loading: "lazy",
+    ...attrs,
+  }}
+></iframe>
+
+<style>
+  iframe {
+    max-height: 350px;
+    width: 80%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    margin: 0 2.5rem;
+  }
+</style>

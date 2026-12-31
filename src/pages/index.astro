@@ -2,11 +2,12 @@
 import PostList from "@/components/PostList.astro";
 import Base from "@/layouts/Base.astro";
 import { getPosts } from "@/lib/blog";
+import { SITE_TITLE } from "@/lib/site";
 ---
 
 <Base>
   <section>
-    <h1>vivam,</h1>
+    <h1>{SITE_TITLE}</h1>
     <h2>Recent posts</h2>
     <PostList posts={await getPosts()} />
   </section>

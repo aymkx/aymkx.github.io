@@ -1,0 +1,20 @@
+---
+interface Props {
+  url: string;
+  [param: string]: string;
+}
+
+const { url, ...params } = Astro.props;
+const res = await fetch(`https://publish.x.com/oembed?${new URLSearchParams({ url, dnt: "true", omit_script: "true", ...params })}`);
+---
+
+{
+  res.ok ? (
+    <Fragment set:html={((await res.json()) as { html: string }).html} />
+  ) : (
+    <blockquote class="twitter-tweet">
+      <a href={url}>{url}</a>
+    </blockquote>
+  )
+}
+<script is:inline async src="https://platform.twitter.com/widgets.js"></script>
