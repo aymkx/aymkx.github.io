@@ -4,6 +4,6 @@ export default defineConfig({
   site: "https://crlf.jp",
   trailingSlash: "ignore",
   markdown: {
-    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+    shikiConfig: { theme: "github-dark" },
   },
 });

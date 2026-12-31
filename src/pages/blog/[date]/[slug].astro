@@ -11,8 +11,8 @@ export const getStaticPaths = async () =>
   }));
 
 const { post } = Astro.props;
-const { title, description, updatedDate, tags } = post.data;
-const updated = updatedDate ? isoDate(updatedDate) : post.date;
+const { title, description, updatedOn, tags } = post.data;
+const updated = updatedOn && isoDate(updatedOn);
 const { Content } = await render(post);
 ---
 
@@ -21,20 +21,26 @@ const { Content } = await render(post);
     <header>
       <h1>{title}</h1>
       <dl>
-        <dt>Published</dt>
-        <dd><time datetime={post.date}>{post.date}</time></dd>
-        <dt>Updated</dt>
-        <dd><time datetime={updated}>{updated}</time></dd>
-        {
-          tags.length > 0 && (
-            <>
-              <dt>Tags</dt>
-              <dd>
-                <TagList tags={tags} />
-              </dd>
-            </>
-          )
-        }
+        <dt class="visually-hidden">Published</dt>
+        <dd>
+          <time datetime={post.date}>{post.date}</time>
+        </dd>
+        {updated && (
+          <>
+            <dt>Updated</dt>
+            <dd>
+              <time datetime={updated}>{updated}</time>
+            </dd>
+          </>
+        )}
+        {tags.length > 0 && (
+          <>
+            <dt class="visually-hidden">Tags</dt>
+            <dd class="tags">
+              <TagList tags={tags} />
+            </dd>
+          </>
+        )}
       </dl>
     </header>
     <Content />
@@ -43,12 +49,16 @@ const { Content } = await render(post);
 
 <style>
   dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0 1em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
   }
 
   dd {
-    margin: 0;
+    margin: 0 0.5em 0 0;
+  }
+
+  .tags {
+    flex-basis: 100%;
   }
 </style>

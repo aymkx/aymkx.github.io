@@ -16,8 +16,7 @@ const { title, description = "Non omnis moriar." } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="data:;base64,=" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{title ? `${title} | ${siteTitle}` : siteTitle}</title>
   </head>
@@ -32,7 +31,7 @@ const { title, description = "Non omnis moriar." } = Astro.props;
     </main>
     <footer>
       <small>
-        &copy; {new Date().getFullYear()} {siteTitle}
+        &copy; {`${new Date().getFullYear()} ${siteTitle}`}
       </small>
     </footer>
   </body>
