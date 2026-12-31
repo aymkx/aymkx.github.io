@@ -5,16 +5,35 @@ interface Props {
 }
 
 const { url, ...params } = Astro.props;
-const res = await fetch(`https://publish.x.com/oembed?${new URLSearchParams({ url, dnt: "true", omit_script: "true", ...params })}`);
+const res = await fetch(
+  `https://publish.x.com/oembed?${new URLSearchParams({ url, dnt: "true", omit_script: "true", ...params })}`,
+);
 ---
 
-{
-  res.ok ? (
-    <Fragment set:html={((await res.json()) as { html: string }).html} />
-  ) : (
-    <blockquote class="twitter-tweet">
-      <a href={url}>{url}</a>
-    </blockquote>
-  )
-}
-<script is:inline async src="https://platform.twitter.com/widgets.js"></script>
+{res.ok ? (
+  <Fragment set:html={((await res.json()) as { html: string }).html} />
+) : (
+  <blockquote class="twitter-tweet">
+    <a href={url}>{url}</a>
+  </blockquote>
+)}
+<script>
+  const theme = matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+  for (const quote of document.querySelectorAll<HTMLElement>(
+    "blockquote.twitter-tweet:not([data-theme])",
+  ))
+    quote.dataset.theme = theme;
+  document.head.append(
+    Object.assign(document.createElement("script"), {
+      src: "https://platform.twitter.com/widgets.js",
+    }),
+  );
+</script>
+
+<style is:global>
+  .twitter-tweet-rendered iframe {
+    color-scheme: normal;
+  }
+</style>
