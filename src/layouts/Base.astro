@@ -29,11 +29,7 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
     <main>
       <slot />
     </main>
-    <footer>
-      <small>
-        &copy; {`${new Date().getFullYear()} ${SITE_TITLE}`}
-      </small>
-    </footer>
+    <footer>&copy; {`${new Date().getFullYear()} ${SITE_TITLE}`}</footer>
   </body>
 </html>
 

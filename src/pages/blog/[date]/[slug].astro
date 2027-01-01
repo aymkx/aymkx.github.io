@@ -21,14 +21,16 @@ const { Content } = await render(post);
 ---
 
 <Base title={title} description={description}>
-  <article>
+  <article class="h-entry">
     <header>
-      <h1>{title}</h1>
+      <h1 class="p-name">{title}</h1>
       <div class="meta">
         <dl>
           <dt class="visually-hidden">Published</dt>
           <dd>
-            <time datetime={post.date}>{post.date}</time>
+            <time class="dt-published" datetime={post.date}>
+              {post.date}
+            </time>
           </dd>
           {updated && (
             <>

@@ -66,9 +66,10 @@ const text = `${title} ${url}`;
         navigator
           .share({
             title: button.dataset.shareTitle,
+            text: button.dataset.shareTitle,
             url: button.dataset.shareUrl,
           })
-          .catch(() => {}),
+          .catch((e) => console.log(e)),
       );
     }
 </script>
